@@ -4,7 +4,6 @@ import br.com.tatuwallet.dto.request.CriarCarteiraRequest;
 import br.com.tatuwallet.dto.response.CarteiraCriadaDto;
 import br.com.tatuwallet.dto.response.CarteiraDto;
 import br.com.tatuwallet.dto.response.SaldoDto;
-import br.com.tatuwallet.entity.Saldo;
 import br.com.tatuwallet.service.CarteiraService;
 import br.com.tatuwallet.service.SaldoService;
 import jakarta.validation.Valid;
@@ -19,10 +18,11 @@ import java.net.URI;
 public class CarteiraController {
 
     private final CarteiraService service;
-    // private final SaldoService saldoService;
+    private final SaldoService saldoService;
 
-    public CarteiraController(CarteiraService service) {
+    public CarteiraController(CarteiraService service, SaldoService saldoService) {
         this.service = service;
+        this.saldoService = saldoService;
     }
 
     @PostMapping
@@ -42,7 +42,7 @@ public class CarteiraController {
 
     @GetMapping("/{id}/saldo")
     public SaldoDto getSaldo(@PathVariable Long id) {
-        return SaldoService.buscar_saldo(id);
+        return saldoService.consultarSaldo(id);
     }
 
 
