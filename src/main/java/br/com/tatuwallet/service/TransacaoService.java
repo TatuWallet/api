@@ -61,9 +61,9 @@ public class TransacaoService {
             ).send();
 
             transacao.setTxHash(receipt.getTransactionHash());
-            transacao.setStatus(receipt.isStatusOK() ? StatusTransacao.CONFIRMADA : StatusTransacao.FALHOU);
+            transacao.setStatus(receipt.isStatusOK() ? StatusTransacao.MINERADA : StatusTransacao.FALHA);
         } catch (Exception e) {
-            transacao.setStatus(StatusTransacao.FALHOU);
+            transacao.setStatus(StatusTransacao.FALHA);
             transacaoRepository.save(transacao);
             throw new RuntimeException("Erro ao enviar transação na blockchain: " + e.getMessage(), e);
         }
