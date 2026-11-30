@@ -39,12 +39,12 @@ public class CarteiraController {
         return service.buscar(id);
     }
 
-    /*
+
     @GetMapping("/{id}/saldo")
     public SaldoDto getSaldo(@PathVariable Long id) {
         return SaldoService.buscar_saldo(id);
     }
-    */
+
 
     @PutMapping("/{id}/nome")
     public CarteiraDto atualizarNome(
